@@ -27,9 +27,9 @@ export class MemStorage implements IStorage {
 
   async getAvailableMonths(): Promise<string[]> {
     const months = new Set<string>();
-    for (const data of this.radarData.values()) {
+    Array.from(this.radarData.values()).forEach(data => {
       months.add(data.month);
-    }
+    });
     return Array.from(months).sort().reverse();
   }
 }

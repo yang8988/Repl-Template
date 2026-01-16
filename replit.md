@@ -85,3 +85,35 @@ The `shared/` directory contains Zod schemas used by both frontend and backend:
 ### Data Source
 - **Danawa Auto**: Korean car sales data aggregator (KAMA/KAIDA based)
 - Data updates: Domestic on 1st of month, imports around 15th
+
+## Netlify Deployment
+
+### Project Structure for Netlify
+```
+netlify/
+  functions/
+    api.ts          # Express app wrapped for serverless
+netlify.toml        # Netlify configuration
+```
+
+### Configuration
+The `netlify.toml` file configures:
+- Build command: Vite frontend build + esbuild function compilation
+- Functions directory: `netlify/functions`
+- Publish directory: `dist/public`
+- Redirects: API routes (`/api/*`) → Netlify Functions
+- Node bundler: esbuild with external modules (express, serverless-http)
+
+### Deployment Steps
+1. Connect the repository to Netlify
+2. Set build command: (already configured in netlify.toml)
+3. Set publish directory: `dist/public`
+4. Deploy
+
+### API Endpoints on Netlify
+- `GET /api/radar/:month/:nation` → `/.netlify/functions/api/radar/:month/:nation`
+- `POST /api/radar/refresh` → `/.netlify/functions/api/radar/refresh`
+- `GET /api/months` → `/.netlify/functions/api/months`
+
+### Note
+The Netlify function (`netlify/functions/api.ts`) is a self-contained Express app with all logic included. This is required because Netlify Functions bundle each function separately.
